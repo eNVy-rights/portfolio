@@ -1,0 +1,330 @@
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", Arial, sans-serif;
+}
+
+/* ================= THEME ================= */
+:root {
+  --bg-main: #f5f7fb;
+  --bg-dark: #eef2f7;
+  --primary: #2563eb;
+  --text-main: #1f2937;
+  --text-muted: #4b5563;
+  --card-bg: #ffffff;
+}
+
+/* ================= BASE ================= */
+body {
+  background: linear-gradient(-45deg, #f5f7fb, #eef2f7, #e8f0fe, #f0f4ff);
+  background-size: 400% 400%;
+  animation: gradientMove 18s ease infinite;
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ================= NAVBAR ================= */
+header {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.navbar {
+  max-width: 1100px;
+  margin: auto;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar h2 {
+  color: var(--primary);
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.navbar a.active {
+  color: var(--primary);
+  font-weight: 600;
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: 4px;
+}
+
+/* ================= HERO ================= */
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  position: relative;
+}
+
+/* INTRO GLASS CARD */
+.intro-line {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(14px);
+  padding: 40px 60px;
+  border-radius: 22px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  font-size: 2.4rem;
+  font-weight: 600;
+  transition: all 0.6s ease;
+}
+
+.hi-text,
+.name-text {
+  white-space: nowrap;
+}
+
+/* PROFILE IMAGE (CENTER INITIALLY) */
+.profile-pic {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--primary);
+  transition: all 0.6s ease;
+  background: white;
+}
+
+/* HERO CONTENT (HIDDEN INITIALLY BUT NOT DISPLAY NONE) */
+.hero-content {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.6s ease;
+  max-width: 700px;
+}
+
+.hero-content p {
+  color: var(--text-muted);
+}
+
+/* BUTTONS */
+.buttons {
+  margin-top: 25px;
+}
+
+.btn {
+  background: var(--primary);
+  color: white;
+  padding: 12px 22px;
+  border-radius: 8px;
+  margin: 5px;
+  display: inline-block;
+  font-weight: 600;
+}
+
+.btn.outline {
+  background: transparent;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+}
+
+.btn.small {
+  padding: 8px 14px;
+  font-size: 0.9rem;
+}
+
+/* ================= SECTIONS ================= */
+.section {
+  max-width: 1100px;
+  margin: auto;
+  padding: 80px 20px;
+}
+
+.section.dark {
+  background: var(--bg-dark);
+}
+
+.section h2 {
+  margin-bottom: 20px;
+  color: var(--primary);
+}
+
+/* SKILLS */
+.skills span {
+  display: inline-block;
+  background: #e0e7ff;
+  color: #1e3a8a;
+  padding: 8px 14px;
+  border-radius: 20px;
+  margin: 5px;
+  font-size: 0.9rem;
+}
+
+/* PROJECTS */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+}
+
+.project-card {
+  background: var(--card-bg);
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+
+.project-card ul {
+  margin: 10px 0;
+  padding-left: 20px;
+}
+
+/* BLOG */
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 22px;
+}
+
+.blog-card {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+/* CONTACT */
+.contact-form {
+  max-width: 500px;
+  margin: 30px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+}
+
+/* FOOTER */
+.wave-footer {
+  position: relative;
+  background: var(--bg-dark);
+  text-align: center;
+  padding-top: 40px;
+  overflow: hidden;
+}
+
+.wave-footer svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 100px;
+  animation: waveMove 12s linear infinite;
+}
+
+.wave-footer path {
+  fill: #dbeafe;
+}
+
+.wave-footer p {
+  position: relative;
+  padding: 30px 0 20px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes waveMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ================= REVEAL (SAFE) ================= */
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal.animate {
+  opacity: 0;
+  transform: translateY(60px);
+}
+
+.reveal.animate.active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.7s ease;
+}
+
+/* ================= SCROLL STATE ================= */
+.scrolled .intro-line {
+  opacity: 0;
+  transform: translateY(-80px);
+  pointer-events: none;
+}
+
+.scrolled .hero-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* PROFILE → TOP RIGHT (PASSPORT SIZE) */
+.scrolled .profile-pic {
+  position: fixed;
+  top: 80px;
+  right: 24px;
+  width: 72px;
+  height: 90px;
+  border-radius: 10px;
+  z-index: 1000;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+/* ===== FORCE PROFILE PHOTO TOP RIGHT ===== */
+.scrolled .profile-pic {
+  position: fixed !important;
+  top: 72px !important;      /* safely below navbar */
+  right: 24px !important;    /* top-right corner */
+  left: auto !important;
+
+  width: 72px !important;    /* passport width */
+  height: 90px !important;   /* passport height */
+  border-radius: 10px !important;
+
+  z-index: 2000 !important;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+.scrolled .profile-pic {
+  width: 90px;
+  height: 115px;
+}
